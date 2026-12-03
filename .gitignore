@@ -1,0 +1,18 @@
+# 构建产物
+target/
+build/
+*.pyd
+__pycache__/
+*.pyc
+
+# 打包中间产物
+*.spec.bak
+
+# 系统/IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 用户数据
+*.log
