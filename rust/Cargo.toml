@@ -1,0 +1,34 @@
+[package]
+name = "godot_unpacker"
+version = "1.0.0"
+edition = "2021"
+license = "GPL-3.0-only"
+description = "Fast encrypted Godot 4.4+ resource unpacker (Rust port)"
+
+# GUI 程序不显示控制台窗口
+[[bin]]
+name = "godot_unpacker"
+path = "src/main.rs"
+
+[[bin]]
+name = "godot_unpacker_gui"
+path = "src/bin/gui.rs"
+windows_subsystem = "windows"
+
+[dependencies]
+aes = "0.8"
+cipher = "0.4"
+md-5 = "0.10"
+zip = "2.1"
+sha2 = "0.10"
+anyhow = "1"
+rayon = "1.10"
+clap = { version = "4", features = ["derive"] }
+eframe = "0.29"
+rfd = "0.15"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
